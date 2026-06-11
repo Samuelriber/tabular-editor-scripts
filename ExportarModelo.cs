@@ -5,16 +5,27 @@ sb.AppendLine("CODIGOS M (POWER QUERY)");
 sb.AppendLine(sep);
 foreach (var table in Model.Tables.OrderBy(t => t.Name))
 {
+    string hiddenTag = table.IsHidden ? " [OCULTA]" : "";
     foreach (var partition in table.Partitions)
     {
         string expr = partition.Expression;
         if (!string.IsNullOrWhiteSpace(expr))
         {
             sb.AppendLine();
-            sb.AppendLine(">>> TABELA: " + table.Name + " | PARTICAO: " + partition.Name);
+            sb.AppendLine(">>> TABELA: " + table.Name + hiddenTag + " | PARTICAO: " + partition.Name);
             sb.AppendLine("----------------------------------------------------------------");
             sb.AppendLine(expr);
         }
+    }
+}
+foreach (var expr in Model.Expressions.OrderBy(e => e.Name))
+{
+    if (!string.IsNullOrWhiteSpace(expr.Expression))
+    {
+        sb.AppendLine();
+        sb.AppendLine(">>> QUERY (CARGA DESABILITADA OU PARAMETRO): " + expr.Name);
+        sb.AppendLine("----------------------------------------------------------------");
+        sb.AppendLine(expr.Expression);
     }
 }
 sb.AppendLine();
@@ -23,17 +34,18 @@ sb.AppendLine("MEDIDAS DAX");
 sb.AppendLine(sep);
 foreach (var table in Model.Tables.OrderBy(t => t.Name))
 {
-    bool hasHeader = false;
+    string hiddenTag = table.IsHidden ? " [OCULTA]" : "";
+    sb.AppendLine();
+    sb.AppendLine("=== TABELA: " + table.Name + hiddenTag + " ===");
+
+    if (!table.Measures.Any())
+        sb.AppendLine("  (Esta tabela não possui medidas)");
+
     foreach (var measure in table.Measures.OrderBy(m => m.Name))
     {
-        if (!hasHeader)
-        {
-            sb.AppendLine();
-            sb.AppendLine("=== TABELA: " + table.Name + " ===");
-            hasHeader = true;
-        }
+        string mHidden = measure.IsHidden ? " [OCULTA]" : "";
         sb.AppendLine();
-        sb.AppendLine("  [MEDIDA] " + measure.Name);
+        sb.AppendLine("  [MEDIDA] " + measure.Name + mHidden);
         if (!string.IsNullOrWhiteSpace(measure.DisplayFolder))
             sb.AppendLine("  Pasta   : " + measure.DisplayFolder);
         if (!string.IsNullOrWhiteSpace(measure.FormatString))
@@ -74,9 +86,13 @@ sb.AppendLine("RESUMO");
 sb.AppendLine(sep);
 int totalMeasures = Model.Tables.Sum(t => t.Measures.Count());
 int totalTables = Model.Tables.Count();
+int totalHiddenTables = Model.Tables.Count(t => t.IsHidden);
 int totalParts = Model.Tables.Sum(t => t.Partitions.Count(p => !string.IsNullOrWhiteSpace(p.Expression)));
+int totalExpressions = Model.Expressions.Count();
 sb.AppendLine("Tabelas          : " + totalTables);
+sb.AppendLine("Tabelas Ocultas  : " + totalHiddenTables);
 sb.AppendLine("Particoes M      : " + totalParts);
+sb.AppendLine("Queries s/ Carga : " + totalExpressions);
 sb.AppendLine("Medidas DAX      : " + totalMeasures);
 sb.AppendLine("Relacionamentos  : " + relCount);
 sb.AppendLine(sep);
