@@ -78,13 +78,13 @@ editar o modelo de dados com mais controle. A versao 2 e totalmente gratuita.
 O arquivo `ExportarModelo.cs` deve ficar salvo em:
 
 ```
-C:\Users\ti01\Documents\Codigo do T.E 2\
+C:\Users\SeuUsuario\Documents\Codigo do T.E 2\
 ```
 
 Se essa pasta nao existir ainda:
 
 1. Abra o **Explorador de Arquivos** (a pastinha na barra de tarefas)
-2. Navegue ate `C:\Users\ti01\Documents\`
+2. Navegue ate `C:\Users\SeuUsuario\Documents\`
 3. Clique com o botao direito > **Novo > Pasta**
 4. Nomeie como `Codigo do T.E 2`
 5. Mova o arquivo `ExportarModelo.cs` para dentro dessa pasta
@@ -102,7 +102,7 @@ Se essa pasta nao existir ainda:
 
 3. Uma janela de texto vai abrir
 4. Clique em **Open** (icone de pasta) dentro dessa janela
-5. Navegue ate `C:\Users\ti01\Documents\Codigo do T.E 2\`
+5. Navegue ate `C:\Users\SeuUsuario\Documents\Codigo do T.E 2\`
 6. Selecione o arquivo `ExportarModelo.cs` e clique em **Abrir**
 7. O codigo vai aparecer na janela
 8. Clique no botao **Run** (triangulo verde, como um "play")
@@ -154,7 +154,7 @@ Arquivo .txt gerado na Area de Trabalho
 ## Onde fica o arquivo gerado?
 
 ```
-C:\Users\ti01\Desktop\Modelo_AAAAMMDD_HHMMSS.txt
+C:\Users\SeuUsuario\Desktop\Modelo_AAAAMMDD_HHMMSS.txt
 ```
 
 Exemplo de nome real:
